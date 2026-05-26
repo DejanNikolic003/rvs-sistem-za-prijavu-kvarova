@@ -1,0 +1,21 @@
+<?xml version="1.0" standalone="yes"?>
+<SpisakKvarova>
+	<Kvar>
+		<VrstaKvara>Vodovodna</VrstaKvara>
+		<Prioritet>HITNO</Prioritet>
+	</Kvar>
+	<Kvar>
+		<VrstaKvara>Kanalizacioni</VrstaKvara>
+		<Prioritet>HITNO</Prioritet>
+	</Kvar>
+
+	<Kvar>
+		<VrstaKvara>Elektricni</VrstaKvara>
+		<Prioritet>HITNO</Prioritet>
+	</Kvar>
+
+	<Kvar>
+		<VrstaKvara>Grejanje</VrstaKvara>
+		<Prioritet>HITNO</Prioritet>
+	</Kvar>
+</SpisakKvarova>

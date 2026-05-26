@@ -1,0 +1,165 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="StampaZaglavlje.master.cs" Inherits="KorisnickiInterfejs.StampaZaglavlje" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Radni nalog</title>
+
+    <style type="text/css">
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #dcdcdc;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .stampa-pozadina {
+            display: flex;
+            justify-content: center;
+            padding: 30px 0;
+        }
+
+        .stampa-papir {
+            width: 794px;
+            min-height: 1123px;
+            background: white;
+            padding: 35px 40px;
+            box-sizing: border-box;
+        }
+
+        .stampa-zaglavlje {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .stampa-logo {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        .stampa-ustanova {
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+
+        .stampa-ustanova p {
+            margin: 0;
+        }
+
+        .stampa-main {
+            margin-top: 40px;
+        }
+
+        .stampa-tabela {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+
+        .stampa-tabela th,
+        .stampa-tabela td {
+            border: 1px solid #999;
+            padding: 5px;
+            font-size: 13px;
+
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: break-word;
+
+            vertical-align: top;
+        }
+
+        .stampa-tabela th {
+            background-color: #f2f2f2;
+        }
+
+        .potpisi {
+            margin-top: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .potpis {
+            width: 30%;
+            text-align: center;
+        }
+
+        .linija {
+            border-top: 1px solid #000;
+            margin-bottom: 8px;
+            height: 1px;
+        }
+
+
+        @media print {
+
+            body {
+                background: white;
+            }
+
+            .stampa-papir {
+                width: 100%;
+                min-height: auto;
+                padding: 0;
+            }
+        }
+
+    </style>
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+
+</head>
+
+<body class="stampa-pozadina">
+
+    <form id="Form1" runat="server">
+
+        <div class="stampa-papir">
+
+            <div class="stampa-zaglavlje">
+
+                <asp:Image 
+                    ID="Image1" 
+                    runat="server" 
+                    CssClass="stampa-logo" 
+                    ImageUrl="~/Slike/ZnakUniverziteta.bmp" />
+
+                <div class="stampa-ustanova">
+                    <p>UNIVERZITET U NOVOM SADU</p>
+                    <p>T.F. “MIHAJLO PUPIN”</p>
+                    <p>ĐURE ĐAKOVIĆA B.B.</p>
+                    <p>23000 ZRENJANIN</p>
+                </div>
+
+                <asp:Image 
+                    ID="Image2" 
+                    runat="server" 
+                    CssClass="stampa-logo" 
+                    ImageUrl="~/Slike/PupinLogo.bmp" />
+
+            </div>
+
+            <div class="stampa-main">
+
+                <asp:ContentPlaceHolder 
+                    ID="MainContent" 
+                    runat="server" />
+
+            </div>
+
+
+        </div>
+
+    </form>
+
+</body>
+</html>

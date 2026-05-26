@@ -1,0 +1,1 @@
+﻿<%@ WebService Language="C#" CodeBehind="PrioritetiKvarova.asmx.cs" Class="PoslovnoPravilo.PrioritetiKvarova" %>

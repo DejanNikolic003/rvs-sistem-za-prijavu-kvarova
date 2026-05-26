@@ -1,0 +1,29 @@
+CREATE OR ALTER VIEW vw_RadniNalogZaStampu AS
+SELECT 
+    rn.id AS BrojRadnogNaloga,
+    rn.KorisnikId,
+
+    rn.DatumPrijave,
+    rn.Stan,
+    rn.Adresa,
+    rn.ServiserId,
+    rn.Opis,
+    rn.UkupnaCena,
+
+    k.Ime + ' ' + k.Prezime AS Stanar,
+    vk.NazivKvara AS VrstaKvara,
+
+    s.Ime + ' ' + s.Prezime AS Serviser,
+
+    rn.Prioritet,
+    rn.Status
+
+FROM RadniNalog rn
+JOIN Korisnik k 
+    ON rn.KorisnikId = k.id
+
+JOIN VrstaKvara vk 
+    ON rn.VrstaId = vk.id
+
+LEFT JOIN Korisnik s 
+    ON rn.ServiserId = s.id;

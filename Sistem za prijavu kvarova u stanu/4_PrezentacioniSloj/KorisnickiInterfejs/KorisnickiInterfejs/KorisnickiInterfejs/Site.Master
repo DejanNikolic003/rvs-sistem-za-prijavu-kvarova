@@ -1,0 +1,42 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="KorisnickiInterfejs.SiteMaster" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head runat="server">
+    <title>Prijava kvarova - 2026</title>
+    <link href="~/Styles/Site.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body class="pozadina-aplikacije">
+    <form runat="server">
+    <div class="okvir-stranice page">
+        <div class="zaglavlje header">
+            <div class="naslovni-blok title">
+                <p class="oznaka-sistema">RAZVOJ VIŠESLOJNOG SOFTVERA @ TFZR</p>
+                 <h1 class="naslov-sistema">Prijava kvarova u stanu</h1>
+            </div>
+            <div class="blok-pristupa loginDisplay">
+                <asp:HyperLink ID="HyperLink1" runat="server" Font-Bold="True"
+                    Font-Size="Medium" Font-Underline="True" ForeColor="White"
+                    CssClass="dugme-linija" NavigateUrl="~/Stranice/Autentikacija/Login.aspx">PRIJAVA</asp:HyperLink>
+                <asp:HyperLink ID="HyperLink2" runat="server" Font-Bold="True"
+                    Font-Size="Medium" Font-Underline="True" ForeColor="White"
+                    CssClass="dugme-linija" NavigateUrl="~/Stranice/Autentikacija/Registracija.aspx">REGISTRACIJA</asp:HyperLink>
+            </div>
+            <div class="navigacija clear hideSkiplink">
+                <asp:Menu ID="NavigationMenu" runat="server" CssClass="glavni-meni menu" EnableViewState="false" IncludeStyleBlock="false" Orientation="Horizontal">
+                    <Items>
+                        <asp:MenuItem NavigateUrl="~/Default.aspx" Text="Pocetna" Value="Pocetna" />
+                    </Items>
+                </asp:Menu>
+            </div>
+        </div>
+        <div class="kartica-sadrzaja main">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+        <div class="clear"></div>
+    </div>
+    </form>
+</body>
+</html>

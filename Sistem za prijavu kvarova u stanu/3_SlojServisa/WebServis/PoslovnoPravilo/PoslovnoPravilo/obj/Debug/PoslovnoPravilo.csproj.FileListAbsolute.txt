@@ -1,0 +1,13 @@
+C:\Users\dejan\OneDrive\Desktop\RVS - Projekat\Sistem za prijavu kvarova u stanu\3_SlojServisa\WebServis\KadrovskiPodaci\KadrovskiPodaci\obj\Debug\PoslovnoPravilo.csproj.CoreCompileInputs.cache
+C:\Users\dejan\OneDrive\Desktop\RVS - Projekat\Sistem za prijavu kvarova u stanu\3_SlojServisa\WebServis\KadrovskiPodaci\KadrovskiPodaci\bin\PoslovnoPravilo.dll.config
+C:\Users\dejan\OneDrive\Desktop\RVS - Projekat\Sistem za prijavu kvarova u stanu\3_SlojServisa\WebServis\KadrovskiPodaci\KadrovskiPodaci\bin\PoslovnoPravilo.dll
+C:\Users\dejan\OneDrive\Desktop\RVS - Projekat\Sistem za prijavu kvarova u stanu\3_SlojServisa\WebServis\KadrovskiPodaci\KadrovskiPodaci\bin\PoslovnoPravilo.pdb
+C:\Users\dejan\OneDrive\Desktop\RVS - Projekat\Sistem za prijavu kvarova u stanu\3_SlojServisa\WebServis\KadrovskiPodaci\KadrovskiPodaci\obj\Debug\PoslovnoPravilo.dll
+C:\Users\dejan\OneDrive\Desktop\RVS - Projekat\Sistem za prijavu kvarova u stanu\3_SlojServisa\WebServis\KadrovskiPodaci\KadrovskiPodaci\obj\Debug\PoslovnoPravilo.pdb
+C:\Users\dejan\OneDrive\Desktop\RVS - Projekat\Sistem za prijavu kvarova u stanu\3_SlojServisa\WebServis\PoslovnoPravilo\KadrovskiPodaci\obj\Debug\PoslovnoPravilo.csproj.CoreCompileInputs.cache
+C:\Users\dejan\OneDrive\Desktop\RVS - Projekat\Sistem za prijavu kvarova u stanu\3_SlojServisa\WebServis\PoslovnoPravilo\KadrovskiPodaci\bin\PoslovnoPravilo.dll.config
+C:\Users\dejan\OneDrive\Desktop\RVS - Projekat\Sistem za prijavu kvarova u stanu\3_SlojServisa\WebServis\PoslovnoPravilo\KadrovskiPodaci\bin\PoslovnoPravilo.dll
+C:\Users\dejan\OneDrive\Desktop\RVS - Projekat\Sistem za prijavu kvarova u stanu\3_SlojServisa\WebServis\PoslovnoPravilo\KadrovskiPodaci\bin\PoslovnoPravilo.pdb
+C:\Users\dejan\OneDrive\Desktop\RVS - Projekat\Sistem za prijavu kvarova u stanu\3_SlojServisa\WebServis\PoslovnoPravilo\KadrovskiPodaci\obj\Debug\PoslovnoPravilo.dll
+C:\Users\dejan\OneDrive\Desktop\RVS - Projekat\Sistem za prijavu kvarova u stanu\3_SlojServisa\WebServis\PoslovnoPravilo\KadrovskiPodaci\obj\Debug\PoslovnoPravilo.pdb
+C:\Users\dejan\OneDrive\Desktop\RVS - Projekat\Sistem za prijavu kvarova u stanu\3_SlojServisa\WebServis\PoslovnoPravilo\KadrovskiPodaci\obj\Debug\PoslovnoPravilo.csproj.AssemblyReference.cache

@@ -1,0 +1,194 @@
+
+
+CREATE OR ALTER PROCEDURE IzmeniRadniNalog
+(
+    @Id INT,
+    @Stan NVARCHAR(20),
+    @Adresa NVARCHAR(150),
+    @Prioritet NVARCHAR(20),
+    @Status NVARCHAR(30),
+    @Opis NVARCHAR(500),
+    @VrstaId INT
+)
+AS
+BEGIN
+    UPDATE RadniNalog
+    SET
+        Stan = @Stan,
+        Adresa = @Adresa,
+        Prioritet = @Prioritet,
+        Status = @Status,
+        Opis = @Opis,
+        VrstaId = @VrstaId
+    WHERE Id = @Id
+END
+GO
+
+
+CREATE PROCEDURE ObrisiRadniNalog
+(
+    @Id INT
+)
+AS
+BEGIN
+    DELETE FROM RadniNalog
+    WHERE Id = @Id
+END
+GO
+
+CREATE PROCEDURE DajSveRadneNaloge
+AS
+BEGIN
+    SELECT *
+    FROM RadniNalog
+END
+GO
+
+
+GO
+ALTER PROCEDURE FiltrirajRadneNaloge
+(
+    @DatumOd DATE = NULL,
+    @DatumDo DATE = NULL,
+    @Pretraga NVARCHAR(100) = NULL,
+    @KorisnikId INT = NULL
+)
+AS
+BEGIN
+    SELECT 
+        rn.id AS BrojRadnogNaloga,
+        rn.KorisnikId,
+
+        rn.DatumPrijave,
+        rn.Stan,
+        rn.Adresa,
+        rn.Opis,
+
+        k.Ime + ' ' + k.Prezime AS Stanar,
+        vk.NazivKvara AS VrstaKvara,
+
+        s.Ime + ' ' + s.Prezime AS Serviser,
+
+        rn.Prioritet,
+        rn.Status,
+
+        ISNULL((
+            SELECT SUM(st.Ukupno)
+            FROM Stavka st
+            WHERE st.RadniNalogId = rn.id
+        ), 0) AS UkupnaVrednost
+
+    FROM RadniNalog rn
+
+    JOIN Korisnik k 
+        ON rn.KorisnikId = k.id
+
+    JOIN VrstaKvara vk 
+        ON rn.VrstaId = vk.id
+
+    LEFT JOIN Korisnik s
+        ON rn.ServiserId = s.id
+
+    WHERE
+        (
+            @DatumOd IS NULL
+            OR CAST(rn.DatumPrijave AS DATE) >= @DatumOd
+        )
+        AND
+        (
+            @DatumDo IS NULL
+            OR CAST(rn.DatumPrijave AS DATE) <= @DatumDo
+        )
+        AND
+        (
+            @Pretraga IS NULL
+            OR rn.Stan LIKE '%' + @Pretraga + '%'
+            OR rn.Adresa LIKE '%' + @Pretraga + '%'
+        )
+        AND
+        (
+            @KorisnikId IS NULL
+            OR rn.KorisnikId = @KorisnikId
+        )
+
+END
+GO
+
+CREATE OR ALTER PROCEDURE DodajStavku
+(
+    @NazivStavke NVARCHAR(100),
+    @Opis NVARCHAR(500),
+    @Kolicina INT,
+    @Cena DECIMAL(10,2),
+    @Ukupno DECIMAL(10,2),
+    @RadniNalogId INT
+)
+AS
+BEGIN
+    INSERT INTO Stavka
+    (
+        NazivStavke,
+        Opis,
+        Kolicina,
+        Cena,
+        Ukupno,
+        RadniNalogId
+    )
+    VALUES
+    (
+        @NazivStavke,
+        @Opis,
+        @Kolicina,
+        @Cena,
+        @Ukupno,
+        @RadniNalogId
+    )
+END
+GO
+
+
+CREATE OR ALTER PROCEDURE IzmeniStavku
+(
+    @StavkaId INT,
+    @NazivStavke NVARCHAR(100),
+    @Opis NVARCHAR(500),
+    @Kolicina INT,
+    @Cena DECIMAL(10,2),
+    @Ukupno DECIMAL(10,2)
+)
+AS
+BEGIN
+    UPDATE Stavka
+    SET
+        NazivStavke = @NazivStavke,
+        Opis = @Opis,
+        Kolicina = @Kolicina,
+        Cena = @Cena,
+        Ukupno = @Ukupno
+    WHERE StavkaId = @StavkaId
+END
+GO
+
+CREATE PROCEDURE ObrisiStavku
+(
+    @StavkaId INT
+)
+AS
+BEGIN
+    DELETE FROM Stavka
+    WHERE StavkaId = @StavkaId
+END
+GO
+
+
+CREATE PROCEDURE DajStavkeZaRadniNalog
+(
+    @RadniNalogId INT
+)
+AS
+BEGIN
+    SELECT *
+    FROM Stavka
+    WHERE RadniNalogId = @RadniNalogId
+END
+GO
